@@ -8,3 +8,20 @@ html {
   font-family: "Open Sans", sans-serif;
   height: 100%;
 }
+
+.users-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 25px;
+}
+
+.users-table th,
+.users-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+.users-table th {
+  background-color: #f2f2f2;
+}
