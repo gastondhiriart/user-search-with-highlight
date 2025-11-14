@@ -1,5 +1,5 @@
-import Main from "../components/main";
+import UserSearch from "@/components/UserSearch";
 
 export default function Home() {
-  return <Main />;
+  return <UserSearch />;
 }

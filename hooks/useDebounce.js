@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 
-const useDebounce = (query) => {
-  const [debouncedQuery, setDebouncedQuery] = useState("");
+const useDebounce = (value) => {
+  const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setDebouncedQuery(query);
+      setDebouncedValue(value);
     }, 600);
 
     return () => {
       clearTimeout(timer);
     };
-  }, [query]);
+  }, [value]);
 
-  return debouncedQuery;
+  return debouncedValue;
 };
 
 export default useDebounce;

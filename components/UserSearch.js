@@ -5,22 +5,22 @@ import useDebounce from "@/hooks/useDebounce";
 import { users } from "@/utils/data";
 import UsersList from "./users-list";
 
-const Main = () => {
+const UserSearch = () => {
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query);
 
-  const filterUsers = () => {
+  const getFilteredUsers = () => {
     return !debouncedQuery
       ? users
       : users.filter((user) =>
           Object.values(user).some((value) =>
             String(value)
               .toLowerCase()
-              .includes(debouncedQuery.toLowerCase().trim()),
+              .includes(debouncedQuery.trim().toLowerCase()),
           ),
         );
   };
-  const filteredUsers = filterUsers();
+  const filteredUsers = getFilteredUsers();
 
   return (
     <>
@@ -40,11 +40,11 @@ const Main = () => {
           </tr>
         </thead>
         <tbody>
-          <UsersList users={filteredUsers} />
+          <UsersList users={filteredUsers} query={debouncedQuery} />
         </tbody>
       </table>
     </>
   );
 };
 
-export default Main;
+export default UserSearch;
